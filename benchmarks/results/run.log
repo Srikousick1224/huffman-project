@@ -1,0 +1,136 @@
+Generating / checking dataset …
+  english_1KB.txt                    1,024 B
+  english_10KB.txt                  10,240 B
+  english_100KB.txt                102,400 B
+  english_1MB.txt                1,048,576 B
+  english_10MB.txt              10,485,760 B
+  english_100MB.txt            104,857,600 B
+  source_1KB.cpp                     1,024 B
+  source_10KB.cpp                   10,240 B
+  source_100KB.cpp                 102,400 B
+  source_1MB.cpp                 1,048,576 B
+  source_10MB.cpp               10,485,760 B
+  csv_1KB.csv                        1,024 B
+  csv_10KB.csv                      10,240 B
+  csv_100KB.csv                    102,400 B
+  csv_1MB.csv                    1,048,576 B
+  csv_10MB.csv                  10,485,760 B
+  json_1KB.json                      1,024 B
+  json_10KB.json                    10,240 B
+  json_100KB.json                  102,400 B
+  json_1MB.json                  1,048,576 B
+  json_10MB.json                10,485,760 B
+  xml_1KB.xml                        1,024 B
+  xml_10KB.xml                      10,240 B
+  xml_100KB.xml                    102,400 B
+  xml_1MB.xml                    1,048,576 B
+  xml_10MB.xml                  10,485,760 B
+  logs_1KB.log                       1,024 B
+  logs_10KB.log                     10,240 B
+  logs_100KB.log                   102,400 B
+  logs_1MB.log                   1,048,576 B
+  logs_10MB.log                 10,485,760 B
+  dna_1KB.fasta                      1,024 B
+  dna_10KB.fasta                    10,240 B
+  dna_100KB.fasta                  102,400 B
+  dna_1MB.fasta                  1,048,576 B
+  dna_10MB.fasta                10,485,760 B
+  skewed_1KB.bin                     1,024 B
+  skewed_10KB.bin                   10,240 B
+  skewed_100KB.bin                 102,400 B
+  skewed_1MB.bin                 1,048,576 B
+  skewed_10MB.bin               10,485,760 B
+  jpeg_1KB.jpg                       1,024 B
+  jpeg_10KB.jpg                     10,240 B
+  jpeg_100KB.jpg                   102,400 B
+  jpeg_1MB.jpg                   1,048,576 B
+  jpeg_10MB.jpg                 10,485,760 B
+  zip_1KB.zip                        1,024 B
+  zip_10KB.zip                      10,240 B
+  zip_100KB.zip                    102,400 B
+  zip_1MB.zip                    1,048,576 B
+  zip_10MB.zip                  10,485,760 B
+  random_1KB.bin                     1,024 B
+  random_10KB.bin                   10,240 B
+  random_100KB.bin                 102,400 B
+  random_1MB.bin                 1,048,576 B
+  random_10MB.bin               10,485,760 B
+  random_100MB.bin             104,857,600 B
+  edge_empty.bin                         0 B
+  edge_single_byte_1MB.bin       1,048,576 B
+  edge_fibonacci.bin               514,228 B
+
+  60 benchmark files in /mnt/c/Users/ponni/Downloads/Course/DSA-0115/Capstone/huffman-project/benchmarks/data
+  6 web samples in /mnt/c/Users/ponni/Downloads/Course/DSA-0115/Capstone/huffman-project/web/samples
+
+Benchmarking 60 files (5 runs each) …
+  [ 1/60] English text              1 KB  huffman  40.92%  H=4.002 L=4.035      0.7 MB/s  gzip  50.59%  OK
+  [ 2/60] English text             10 KB  huffman  47.89%  H=4.056 L=4.087      5.4 MB/s  gzip  60.38%  OK
+  [ 3/60] English text            100 KB  huffman  48.93%  H=4.046 L=4.076     37.3 MB/s  gzip  65.31%  OK
+  [ 4/60] English text              1 MB  huffman  48.95%  H=4.053 L=4.083    161.1 MB/s  gzip  66.22%  OK
+  [ 5/60] English text             10 MB  huffman  48.92%  H=4.056 L=4.087    150.7 MB/s  gzip  66.29%  OK
+  [ 6/60] English text            100 MB  huffman  48.90%  H=4.057 L=4.088    143.6 MB/s  gzip  66.29%  OK
+  [ 7/60] C++ source code           1 KB  huffman  30.08%  H=4.688 L=4.717      0.6 MB/s  gzip  50.78%  OK
+  [ 8/60] C++ source code          10 KB  huffman  37.80%  H=4.839 L=4.862      4.3 MB/s  gzip  67.27%  OK
+  [ 9/60] C++ source code         100 KB  huffman  36.95%  H=5.003 L=5.032     53.3 MB/s  gzip  74.39%  OK
+  [10/60] C++ source code           1 MB  huffman  37.09%  H=5.005 L=5.031    115.0 MB/s  gzip  74.87%  OK
+  [11/60] C++ source code          10 MB  huffman  37.08%  H=5.007 L=5.033    160.5 MB/s  gzip  75.02%  OK
+  [12/60] CSV records               1 KB  huffman  27.64%  H=4.919 L=4.953      0.6 MB/s  gzip  52.05%  OK
+  [13/60] CSV records              10 KB  huffman  35.81%  H=5.012 L=5.047      7.0 MB/s  gzip  72.48%  OK
+  [14/60] CSV records             100 KB  huffman  36.50%  H=5.039 L=5.071     56.0 MB/s  gzip  79.65%  OK
+  [15/60] CSV records               1 MB  huffman  36.53%  H=5.046 L=5.077    168.7 MB/s  gzip  81.19%  OK
+  [16/60] CSV records              10 MB  huffman  36.47%  H=5.053 L=5.083    182.7 MB/s  gzip  81.49%  OK
+  [17/60] JSON documents            1 KB  huffman  31.54%  H=4.575 L=4.611      0.6 MB/s  gzip  66.50%  OK
+  [18/60] JSON documents           10 KB  huffman  40.49%  H=4.632 L=4.669      6.7 MB/s  gzip  84.97%  OK
+  [19/60] JSON documents          100 KB  huffman  41.30%  H=4.649 L=4.687     63.1 MB/s  gzip  89.64%  OK
+  [20/60] JSON documents            1 MB  huffman  41.20%  H=4.666 L=4.703    134.3 MB/s  gzip  90.39%  OK
+  [21/60] JSON documents           10 MB  huffman  41.01%  H=4.682 L=4.719    187.4 MB/s  gzip  90.50%  OK
+  [22/60] XML catalog               1 KB  huffman  27.64%  H=4.842 L=4.868      0.8 MB/s  gzip  62.89%  OK
+  [23/60] XML catalog              10 KB  huffman  38.33%  H=4.806 L=4.838      6.6 MB/s  gzip  81.88%  OK
+  [24/60] XML catalog             100 KB  huffman  39.38%  H=4.805 L=4.840     47.7 MB/s  gzip  86.41%  OK
+  [25/60] XML catalog               1 MB  huffman  39.37%  H=4.815 L=4.850    142.3 MB/s  gzip  87.11%  OK
+  [26/60] XML catalog              10 MB  huffman  39.30%  H=4.822 L=4.856    209.9 MB/s  gzip  87.17%  OK
+  [27/60] Server logs               1 KB  huffman  25.59%  H=5.056 L=5.089      1.1 MB/s  gzip  66.31%  OK
+  [28/60] Server logs              10 KB  huffman  35.38%  H=5.045 L=5.083     12.3 MB/s  gzip  81.96%  OK
+  [29/60] Server logs             100 KB  huffman  36.19%  H=5.059 L=5.096     57.9 MB/s  gzip  84.52%  OK
+  [30/60] Server logs               1 MB  huffman  36.04%  H=5.076 L=5.116    127.8 MB/s  gzip  85.04%  OK
+  [31/60] Server logs              10 MB  huffman  35.91%  H=5.089 L=5.127    198.3 MB/s  gzip  85.05%  OK
+  [32/60] DNA sequence              1 KB  huffman  61.04%  H=2.433 L=2.494      1.1 MB/s  gzip  56.93%  OK
+  [33/60] DNA sequence             10 KB  huffman  71.12%  H=2.097 L=2.248      5.9 MB/s  gzip  66.44%  OK
+  [34/60] DNA sequence            100 KB  huffman  72.08%  H=2.058 L=2.227     55.3 MB/s  gzip  68.75%  OK
+  [35/60] DNA sequence              1 MB  huffman  72.18%  H=2.050 L=2.225    241.2 MB/s  gzip  69.11%  OK
+  [36/60] DNA sequence             10 MB  huffman  72.18%  H=2.050 L=2.225    284.6 MB/s  gzip  69.15%  OK
+  [37/60] Skewed binary             1 KB  huffman  25.39%  H=5.029 L=5.062      1.0 MB/s  gzip  29.20%  OK
+  [38/60] Skewed binary            10 KB  huffman  34.75%  H=5.079 L=5.107      7.0 MB/s  gzip  31.80%  OK
+  [39/60] Skewed binary           100 KB  huffman  35.86%  H=5.090 L=5.118     76.5 MB/s  gzip  31.21%  OK
+  [40/60] Skewed binary             1 MB  huffman  36.04%  H=5.089 L=5.115    181.3 MB/s  gzip  31.17%  OK
+  [41/60] Skewed binary            10 MB  huffman  36.08%  H=5.088 L=5.114    194.2 MB/s  gzip  31.18%  OK
+  [42/60] JPEG image                1 KB  huffman -20.70%  H=7.330 L=7.364      1.1 MB/s  gzip  15.23%  OK
+  [43/60] JPEG image               10 KB  huffman  -2.65%  H=7.945 L=7.970      6.8 MB/s  gzip   1.79%  OK
+  [44/60] JPEG image              100 KB  huffman   0.22%  H=7.938 L=7.958     72.5 MB/s  gzip   4.46%  OK
+  [45/60] JPEG image                1 MB  huffman   0.49%  H=7.938 L=7.958    117.1 MB/s  gzip   4.68%  OK
+  [46/60] JPEG image               10 MB  huffman   0.48%  H=7.943 L=7.961    259.4 MB/s  gzip   4.26%  OK
+  [47/60] ZIP archive               1 KB  huffman -21.58%  H=7.472 L=7.501      0.4 MB/s  gzip  -2.25%  OK
+  [48/60] ZIP archive              10 KB  huffman  -2.89%  H=7.964 L=7.990     10.1 MB/s  gzip  -0.22%  OK
+  [49/60] ZIP archive             100 KB  huffman  -0.30%  H=7.996 L=8.000     81.5 MB/s  gzip  -0.05%  OK
+  [50/60] ZIP archive               1 MB  huffman  -0.03%  H=7.998 L=8.000    191.0 MB/s  gzip  -0.03%  OK
+  [51/60] ZIP archive              10 MB  huffman  -0.00%  H=7.998 L=8.000    255.5 MB/s  gzip  -0.03%  OK
+  [52/60] Random bytes              1 KB  huffman -27.93%  H=7.803 L=7.837      0.9 MB/s  gzip  -2.25%  OK
+  [53/60] Random bytes             10 KB  huffman  -2.99%  H=7.978 L=7.998     11.3 MB/s  gzip  -0.22%  OK
+  [54/60] Random bytes            100 KB  huffman  -0.30%  H=7.998 L=8.000     91.8 MB/s  gzip  -0.05%  OK
+  [55/60] Random bytes              1 MB  huffman  -0.03%  H=8.000 L=8.000    132.0 MB/s  gzip  -0.03%  OK
+  [56/60] Random bytes             10 MB  huffman  -0.00%  H=8.000 L=8.000    253.3 MB/s  gzip  -0.03%  OK
+  [57/60] Random bytes            100 MB  huffman  -0.00%  H=8.000 L=8.000    188.0 MB/s  gzip  -0.03%  OK
+  [58/60] Empty file                 0 B  huffman   0.00%  H=0.000 L=0.000      0.0 MB/s    OK
+  [59/60] Single repeated byte      1 MB  huffman  99.99%  H=0.000 L=0.000    345.7 MB/s  gzip  99.90%  OK
+  [60/60] Fibonacci frequencies   502 KB  huffman  67.26%  H=2.512 L=2.618    135.3 MB/s  gzip  61.36%  OK
+
+Memory experiment (streaming from disk) …
+  memory    1 KB: compress 518.79 MB, decompress 518.79 MB
+  memory   10 KB: compress 518.79 MB, decompress 518.79 MB
+  memory  100 KB: compress 518.79 MB, decompress 518.79 MB
+  memory    1 MB: compress 518.79 MB, decompress 518.79 MB
+  memory   10 MB: compress 518.79 MB, decompress 518.79 MB
+  memory  100 MB: compress 518.79 MB, decompress 518.79 MB
+
+Done in 511.6 s. All lossless: True. Results in /mnt/c/Users/ponni/Downloads/Course/DSA-0115/Capstone/huffman-project/benchmarks/results

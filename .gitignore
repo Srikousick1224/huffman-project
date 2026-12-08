@@ -1,0 +1,15 @@
+# build output
+build/
+/build-linux/
+cmake-build-*/
+*.o
+*.obj
+
+# generated benchmark corpus (re-create with: python benchmarks/generate_dataset.py)
+benchmarks/data/
+
+# outputs of manual tests
+*.huf
+*.out
+/test_tmp_back.bin
+__pycache__/
