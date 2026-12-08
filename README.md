@@ -2,6 +2,7 @@
   <h1>Huffman Lab</h1>
   <p><strong>Compress a file. See every step. Verify every bit.</strong></p>
   <p>A hands-on lossless compression lab powered by a real C++17 engine.</p>
+  <p><strong><a href="https://huffman-project-nu.vercel.app">Visit the live website ↗</a></strong><br><code>https://huffman-project-nu.vercel.app</code></p>
   <p>
     <a href="https://huffman-project-nu.vercel.app"><img src="https://img.shields.io/badge/TRY%20IT%20LIVE-Open%20the%20demo-625DF5?style=for-the-badge&logo=vercel&logoColor=white" alt="Open the live demo"></a>
     <img src="https://img.shields.io/badge/C%2B%2B-17-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++17">
@@ -17,8 +18,11 @@
 </div>
 
 <p align="center">
-  <img src="docs/huffman-hero.svg" alt="A Huffman tree turns byte frequencies into canonical codes and a bitstream." width="100%">
+  <a href="https://huffman-project-nu.vercel.app">
+    <img src="docs/huffman-ui.png" alt="Screenshot of the live Huffman Lab interface with compression controls and analysis panel." width="100%">
+  </a>
 </p>
+<p align="center"><sub>Live interface preview · click the image to open the website</sub></p>
 
 ## A complete compression lab
 
@@ -74,6 +78,9 @@ The interface includes light and dark themes, adapts to mobile, and draws its ch
 
 ## How it works
 
+<p align="center">
+  <img src="docs/huffman-hero.svg" alt="Illustration of byte frequencies becoming a Huffman tree, canonical codes, and a bitstream." width="92%">
+</p>
 ~~~mermaid
 flowchart LR
     F[Input file] --> E[Frequency count]
