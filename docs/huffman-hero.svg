@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 620" role="img" aria-labelledby="title desc">
+  <title id="title">Huffman Lab: compression made visible</title>
+  <desc id="desc">A visual Huffman coding example showing byte frequencies becoming a prefix tree, canonical codes, and a bitstream.</desc>
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b7cff"/>
+      <stop offset="1" stop-color="#45d7c2"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#141e35"/>
+      <stop offset="1" stop-color="#101728"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#6154d9" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#6154d9" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#90a4c2" stroke-opacity=".08"/>
+    </pattern>
+  </defs>
+  <rect width="1440" height="620" rx="30" fill="#0b1020"/>
+  <rect width="1440" height="620" rx="30" fill="url(#grid)"/>
+  <circle cx="1320" cy="15" r="440" fill="url(#glow)"/>
+  <circle cx="220" cy="630" r="320" fill="url(#glow)" opacity=".35"/>
+
+  <text x="88" y="100" fill="#9d9afc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3">HUFFMAN LAB  /  COMPRESSION STUDIO</text>
+  <text x="88" y="195" fill="#f5f7ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="58" font-weight="750">Compression,</text>
+  <text x="88" y="264" fill="url(#accent)" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="58" font-weight="750">made visible.</text>
+  <text x="90" y="315" fill="#bac5d9" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21">A real C++17 compressor with a visual, bit-by-bit walkthrough.</text>
+  <text x="90" y="349" fill="#bac5d9" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21">Explore the tree, inspect the bytes, and verify the round trip.</text>
+
+  <rect x="88" y="405" width="286" height="126" rx="18" fill="url(#panel)" stroke="#293651"/>
+  <text x="112" y="450" fill="#8b7cff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="33" font-weight="750">48.95%</text>
+  <text x="112" y="480" fill="#d4dced" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15">space saved on 1 MB English text</text>
+  <text x="112" y="506" fill="#8290a9" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12">measured across five runs</text>
+
+  <rect x="392" y="405" width="314" height="126" rx="18" fill="url(#panel)" stroke="#293651"/>
+  <text x="416" y="450" fill="#45d7c2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="33" font-weight="750">3.74 MB</text>
+  <text x="416" y="480" fill="#d4dced" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15">peak memory for a 100 MB file</text>
+  <text x="416" y="506" fill="#8290a9" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12">streaming compression · measured</text>
+
+  <rect x="762" y="64" width="600" height="492" rx="24" fill="url(#panel)" stroke="#293651"/>
+  <text x="795" y="105" fill="#eef2ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700">From frequency counts to bits</text>
+  <text x="795" y="132" fill="#8492ac" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" letter-spacing="1.3">ILLUSTRATIVE FOUR-SYMBOL TREE</text>
+
+  <g fill="none" stroke="#54617d" stroke-width="2.5" stroke-linecap="round">
+    <path d="M1062 194L926 269"/>
+    <path d="M1062 194L1198 269"/>
+    <path d="M926 316L860 388"/>
+    <path d="M926 316L992 388"/>
+    <path d="M1198 316L1129 388"/>
+    <path d="M1198 316L1265 388"/>
+  </g>
+  <g fill="#b7c3d8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700">
+    <text x="978" y="226">0</text><text x="1144" y="226">1</text>
+    <text x="880" y="352">0</text><text x="970" y="352">1</text>
+    <text x="1150" y="352">0</text><text x="1240" y="352">1</text>
+  </g>
+
+  <g font-family="Inter,Segoe UI,Arial,sans-serif" text-anchor="middle">
+    <circle cx="1062" cy="184" r="30" fill="#1c2841" stroke="#8b7cff" stroke-width="2"/>
+    <text x="1062" y="189" fill="#f6f7ff" font-size="16" font-weight="700">39</text>
+    <circle cx="926" cy="292" r="26" fill="#1c2841" stroke="#8b7cff" stroke-width="2"/>
+    <text x="926" y="297" fill="#f6f7ff" font-size="15" font-weight="700">14</text>
+    <circle cx="1198" cy="292" r="26" fill="#1c2841" stroke="#45d7c2" stroke-width="2"/>
+    <text x="1198" y="297" fill="#f6f7ff" font-size="15" font-weight="700">25</text>
+
+    <circle cx="860" cy="413" r="23" fill="#25213f" stroke="#aa9cff" stroke-width="2"/>
+    <text x="860" y="419" fill="#f6f7ff" font-size="16" font-weight="700">A</text>
+    <circle cx="992" cy="413" r="23" fill="#25213f" stroke="#aa9cff" stroke-width="2"/>
+    <text x="992" y="419" fill="#f6f7ff" font-size="16" font-weight="700">B</text>
+    <circle cx="1129" cy="413" r="23" fill="#18373a" stroke="#45d7c2" stroke-width="2"/>
+    <text x="1129" y="419" fill="#f6f7ff" font-size="16" font-weight="700">C</text>
+    <circle cx="1265" cy="413" r="23" fill="#18373a" stroke="#45d7c2" stroke-width="2"/>
+    <text x="1265" y="419" fill="#f6f7ff" font-size="16" font-weight="700">D</text>
+    <text x="860" y="449" fill="#8795ae" font-size="12">freq 5</text>
+    <text x="992" y="449" fill="#8795ae" font-size="12">freq 9</text>
+    <text x="1129" y="449" fill="#8795ae" font-size="12">freq 12</text>
+    <text x="1265" y="449" fill="#8795ae" font-size="12">freq 13</text>
+  </g>
+
+  <rect x="800" y="477" width="524" height="53" rx="13" fill="#0b1120" stroke="#26334c"/>
+  <text x="819" y="499" fill="#8795ae" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.1">CANONICAL CODES</text>
+  <g font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" font-weight="700">
+    <text x="819" y="519" fill="#cfc7ff">A 00</text><text x="914" y="519" fill="#cfc7ff">B 01</text>
+    <text x="1009" y="519" fill="#9af0df">C 10</text><text x="1104" y="519" fill="#9af0df">D 11</text>
+    <text x="1210" y="519" fill="#71809a">→ bitstream</text>
+  </g>
+</svg>
