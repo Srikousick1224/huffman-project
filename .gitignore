@@ -13,3 +13,5 @@ benchmarks/data/
 *.out
 /test_tmp_back.bin
 __pycache__/
+.vercel/
+node_modules/

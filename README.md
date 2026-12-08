@@ -153,6 +153,10 @@ REST API (used by the page, usable with `curl`):
 | GET | `/api/download/<id>` | the resulting file |
 | GET | `/api/benchmarks` | experiment results JSON |
 
+### Vercel deployment
+
+The Vercel adapter runs the bundled Linux C++ server behind a Node function, while Vercel serves the static web files. The hosted demo accepts files up to 4 MB per request; the standalone C++ server keeps its normal larger limits.
+
 ---
 
 ## 4. Engineering highlights

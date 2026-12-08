@@ -223,6 +223,49 @@ void handleDecompress(const http::Request& req, http::Response& res) {
     res.json(w.str());
 }
 
+// Stateless download endpoints let serverless hosts return the file in the
+// same request that creates it, without relying on per-instance result storage.
+void handleCompressDownload(const http::Request& req, http::Response& res) {
+    std::string name = sanitizeName(req.param("name", "file"), "file");
+    std::vector<std::uint8_t> out = huff::compressBuffer(req.body);
+    res.binary(std::move(out), "application/octet-stream");
+    res.headers.push_back({"Content-Disposition", "attachment; filename=\"" + name + ".huf\""});
+    res.headers.push_back({"Cache-Control", "no-store"});
+}
+
+void handleDecompressDownload(const http::Request& req, http::Response& res) {
+    std::string name = sanitizeName(req.param("name", "file.huf"), "file.huf");
+    huff::MemorySource probe(req.body);
+    huff::Header h;
+    try {
+        h = huff::readHeader(probe);
+    } catch (const huff::HuffmanError& e) {
+        res.error(422, e.what());
+        return;
+    }
+    if (h.originalSize > (1ull << 30)) {
+        res.error(413, "decompressed size exceeds the 1 GB web-demo limit; use the CLI");
+        return;
+    }
+
+    std::vector<std::uint8_t> out;
+    try {
+        out = huff::decompressBuffer(req.body);
+    } catch (const huff::HuffmanError& e) {
+        res.error(422, e.what());
+        return;
+    }
+
+    std::string downloadName = name;
+    if (downloadName.size() > 4 && downloadName.compare(downloadName.size() - 4, 4, ".huf") == 0)
+        downloadName = downloadName.substr(0, downloadName.size() - 4);
+    else
+        downloadName += ".out";
+    res.binary(std::move(out), "application/octet-stream");
+    res.headers.push_back({"Content-Disposition", "attachment; filename=\"" + downloadName + "\""});
+    res.headers.push_back({"Cache-Control", "no-store"});
+}
+
 void handleExplain(const http::Request& req, http::Response& res) {
     if (req.body.empty()) { res.error(400, "type some text first"); return; }
     if (req.body.size() > 20000) { res.error(413, "step-by-step mode is for short texts (max 20 000 characters)"); return; }
@@ -280,6 +323,12 @@ void route(const http::Request& req, http::Response& res) {
         } else if (p == "/api/decompress") {
             if (req.method != "POST") res.error(405, "use POST");
             else handleDecompress(req, res);
+        } else if (p == "/api/compress/download") {
+            if (req.method != "POST") res.error(405, "use POST");
+            else handleCompressDownload(req, res);
+        } else if (p == "/api/decompress/download") {
+            if (req.method != "POST") res.error(405, "use POST");
+            else handleDecompressDownload(req, res);
         } else if (p == "/api/explain") {
             if (req.method != "POST") res.error(405, "use POST");
             else handleExplain(req, res);

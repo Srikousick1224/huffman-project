@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "outputDirectory": "web",
+  "functions": {
+    "api/[...path].js": {
+      "includeFiles": "{build-linux/huffman_server,web/**,benchmarks/results/results.json}",
+      "maxDuration": 30
+    }
+  }
+}

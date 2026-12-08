@@ -7,7 +7,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
-  const state = { mode: 'compress', last: null, histOrder: 'freq', sort: { key: 'f', asc: false }, bench: null };
+  const state = { mode: 'compress', last: null, lastFile: null, lastFilename: '', lastMode: 'compress', lastDownloadName: '', histOrder: 'freq', sort: { key: 'f', asc: false }, bench: null };
 
   // ------------------------------------------------------------ helpers --
   function bytes(n) {
@@ -120,6 +120,10 @@
       doneProgress();
       j.inputSize = blob.size;
       state.last = j;
+      state.lastFile = blob;
+      state.lastFilename = name;
+      state.lastMode = mode;
+      state.lastDownloadName = j.downloadName;
       renderResult(j);
       renderAnalysis(j);
     };
@@ -156,8 +160,7 @@
     $('#res-badges').innerHTML = badges.join('');
 
     const dl = $('#download-btn');
-    dl.href = '/api/download/' + j.id;
-    dl.setAttribute('download', j.downloadName);
+    dl.href = '#';
     $('#download-label').textContent = 'Download ' + (j.downloadName.length > 28 ? j.downloadName.slice(0, 25) + '…' : j.downloadName);
 
     const a = j.analysis;
@@ -209,6 +212,41 @@
     requestAnimationFrame(() => $$('#size-bars .hb-fill').forEach(f => { f.style.width = f.dataset.w + '%'; }));
     $('#tab-analysis').classList.add('has-data');
   }
+
+  $('#download-btn').addEventListener('click', async e => {
+    e.preventDefault();
+    if (!state.lastFile) return;
+    progress('Preparing download…', null);
+    try {
+      const name = encodeURIComponent(state.lastFilename);
+      const response = await fetch(`/api/${state.lastMode}/download?name=${name}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/octet-stream' },
+        body: state.lastFile
+      });
+      let result = response;
+      if (result.status === 404 && state.last.id) {
+        result = await fetch('/api/download/' + encodeURIComponent(state.last.id));
+      }
+      if (!result.ok) {
+        const error = await result.json().catch(() => ({}));
+        throw new Error(error.error || ('HTTP ' + result.status));
+      }
+      const file = await result.blob();
+      const url = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = state.lastDownloadName;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) {
+      fail(error.message || 'download failed');
+    } finally {
+      doneProgress();
+    }
+  });
 
   // ----------------------------------------------------------- analysis --
   function renderAnalysis(j) {
